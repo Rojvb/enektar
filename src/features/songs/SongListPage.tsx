@@ -83,20 +83,22 @@ export default function SongListPage() {
 
   return (
     <div className="song-list-page">
-      <div className="list-toolbar">
-        <div className="list-toolbar__setlist">
-          <label htmlFor={selectId}>Aktív próbalista</label>
-          <select id={selectId} value={active?.id ?? ''} onChange={(e) => setActiveId(e.target.value || null)}>
-            <option value="">Nincs kiválasztva</option>
-            {setlists.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.name}
-              </option>
-            ))}
-          </select>
+      {isEditor && (
+        <div className="list-toolbar">
+          <div className="list-toolbar__setlist">
+            <label htmlFor={selectId}>Aktív próbalista</label>
+            <select id={selectId} value={active?.id ?? ''} onChange={(e) => setActiveId(e.target.value || null)}>
+              <option value="">Nincs kiválasztva</option>
+              {setlists.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          {newSongLink}
         </div>
-        {isEditor && newSongLink}
-      </div>
+      )}
 
       <div className="search">
         <input

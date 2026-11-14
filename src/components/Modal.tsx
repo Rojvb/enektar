@@ -10,10 +10,12 @@ export interface ModalProps {
   children: ReactNode;
   /** Action buttons, shown right-aligned under the content. */
   footer?: ReactNode;
+  /** Extra class on the <dialog> (e.g. a full-height sheet variant). */
+  className?: string;
 }
 
 /** Native <dialog> modal. Esc and the "Bezárás" button call `onClose`; content mounts only while open. */
-export function Modal({ open, title, onClose, children, footer }: ModalProps) {
+export function Modal({ open, title, onClose, children, footer, className }: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -23,6 +25,8 @@ export function Modal({ open, title, onClose, children, footer }: ModalProps) {
     if (open && !d.open) {
       if (typeof d.showModal === 'function') d.showModal();
       else d.setAttribute('open', '');
+      // showModal() focuses the first focusable (the close button); prefer the first field.
+      d.querySelector<HTMLElement>('input:not([type=hidden]):not([disabled]), textarea, select')?.focus();
     } else if (!open && d.open) {
       if (typeof d.close === 'function') d.close();
       else d.removeAttribute('open');
@@ -32,7 +36,7 @@ export function Modal({ open, title, onClose, children, footer }: ModalProps) {
   return (
     <dialog
       ref={ref}
-      className="modal"
+      className={className ? `modal ${className}` : 'modal'}
       aria-labelledby={titleId}
       onCancel={(e) => {
         e.preventDefault();

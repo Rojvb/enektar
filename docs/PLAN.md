@@ -22,7 +22,7 @@ Vite + React 19 + TS strict project in repo root. Install: react-router, @supaba
 SongListPage (search, filter chips, tempo sections, row with key/tags, "+" to active setlist), SongDetailPage (per SPEC flow 2, view-mode aware), SongFormPage (flow 5, uploads, tag create, ChordPro live preview, extract PDF text into searchText), view-mode toggle + active-setlist selector + login dialog in header. Follow the approved mockup.
 **Verify**: component tests for list filtering/grouping; manual check in demo mode at 375px and desktop.
 
-## 5. Setlists UI — Medium — deps: 4 — [ ]
+## 5. Setlists UI — Medium — deps: 4 — [x]
 SetlistsPage (list, create with name+date), SetlistDetailPage (per-item key −/+ stored as `transpose`, reorder with dnd-kit, remove, rename, delete, picker sheet with search + checkboxes), PlayThrough (Előző/Következő, position "3 / 7", uses SongDetail content). Editor-only actions hidden for viewers.
 **Verify**: tests for picker selection + reorder persistence (demo backend); manual check.
 
@@ -30,5 +30,5 @@ SetlistsPage (list, create with name+date), SetlistDetailPage (per-item key −/
 `.github/workflows/deploy.yml` (Pages, Node LTS, env from repo variables), `keepalive.yml`, `docs/SETUP.md` in Hungarian, short `README.md`.
 **Verify**: workflow YAML valid (actionlint if available), build with env vars set succeeds.
 
-## 7. Final QA — orchestrator
+## 7. Final QA — orchestrator — [x] (demo mode, 375px dark + desktop light)
 Full flow in demo mode in the browser pane, mobile + desktop, light + dark.

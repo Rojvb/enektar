@@ -37,7 +37,8 @@
 - `src/lib/chordpro/fromChordsOverLyrics.ts` — chords-over-lyrics (PDF lines or monospace text) → ChordPro
 - `src/data/` — `DataProvider.tsx` (songs/tags/setlists + write wrappers), `dataContext.ts`, `useData.ts`
 - `src/features/setlists/activeSetlist.ts` — useActiveSetlist() (localStorage 'enektar.activeSetlist'), toggleSongInSetlist()
-- `src/components/` (more) — `Modal.tsx` (Modal, ConfirmModal), `Button.tsx`, `Chip.tsx`, `TempoBadge.tsx`, `EmptyState.tsx`, `HeaderActions.tsx` (view-mode toggle + login/logout), `components.css`
+- `src/components/` (more) — `Modal.tsx` (Modal with optional `className`, e.g. `modal--sheet`; ConfirmModal), `Button.tsx`, `Chip.tsx`, `TempoBadge.tsx`, `EmptyState.tsx`, `HeaderActions.tsx` (view-mode toggle + login/logout), `components.css`
 - `src/auth/LoginDialog.tsx` — shared-password dialog
 - `src/features/songs/SongView.tsx` — song content shared by detail and play-through; `songKey.ts` key helpers; `songs.css`; `songs.test.tsx`
 - `.claude/launch.json` — dev server config for the preview pane
+- `src/features/setlists/` (more) — `SetlistsPage.tsx`, `SetlistDetailPage.tsx` (dnd-kit sortable items, per-item key, remove), `PlayThroughPage.tsx` (`?i=N`), `SongPicker.tsx` (add-songs sheet), `SetlistFormModal.tsx` (create/rename), `setlistUtils.ts` (moveItem, sortSetlists, date/key labels, resolveItems), `setlists.css`, `setlists.test.tsx`, `setlistUtils.test.ts`
