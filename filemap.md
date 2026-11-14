@@ -22,3 +22,8 @@
 - `src/features/songs/` — song list/detail/form pages
 - `src/features/setlists/` — setlists, setlist detail, play-through pages
 - `src/test/setup.ts` — vitest setup (jest-dom); `src/App.test.tsx` smoke test
+- `.github/workflows/deploy.yml` — build + deploy to GitHub Pages (env from repo variables)
+- `.github/workflows/keepalive.yml` — Supabase ping every 3 days + monthly repo stamp
+- `.github/keepalive-stamp` — auto-written by keepalive (do not edit)
+- `docs/SETUP.md` — Hungarian deployment guide for the team
+- `README.md` — project overview

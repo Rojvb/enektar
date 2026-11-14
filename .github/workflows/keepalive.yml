@@ -1,0 +1,49 @@
+# Keep-alive workflow. It exists for two reasons:
+# 1. Supabase pauses free-plan projects after about a week without activity.
+#    Every 3 days we make one tiny REST request so the project stays awake.
+#    If the request fails, the job fails and GitHub emails the repo owner.
+# 2. GitHub disables scheduled workflows in repositories with no activity for 60 days.
+#    Roughly once a month (runs on day 1-3) we commit a date stamp file so the repo
+#    counts as active and this schedule keeps running. deploy.yml ignores that file.
+name: Keep Supabase awake
+
+on:
+  schedule:
+    - cron: '17 6 */3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase REST API
+        if: ${{ vars.VITE_SUPABASE_URL != '' }}
+        env:
+          URL: ${{ vars.VITE_SUPABASE_URL }}
+          KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          curl -fsS "$URL/rest/v1/songs?select=id&limit=1" \
+            -H "apikey: $KEY" \
+            -H "Authorization: Bearer $KEY"
+
+      - name: Check whether a monthly stamp is due
+        id: due
+        run: |
+          day=$(date -u +%-d)
+          if [ "$day" -le 3 ]; then echo "due=true" >> "$GITHUB_OUTPUT"; else echo "due=false" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/checkout@v5
+        if: steps.due.outputs.due == 'true'
+
+      - name: Commit keep-alive stamp
+        if: steps.due.outputs.due == 'true'
+        run: |
+          date -u +%Y-%m-%d > .github/keepalive-stamp
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/keepalive-stamp
+          git diff --cached --quiet || git commit -m "chore: keep-alive stamp"
+          git push

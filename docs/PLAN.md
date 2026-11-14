@@ -26,7 +26,7 @@ SongListPage (search, filter chips, tempo sections, row with key/tags, "+" to ac
 SetlistsPage (list, create with name+date), SetlistDetailPage (per-item key −/+ stored as `transpose`, reorder with dnd-kit, remove, rename, delete, picker sheet with search + checkboxes), PlayThrough (Előző/Következő, position "3 / 7", uses SongDetail content). Editor-only actions hidden for viewers.
 **Verify**: tests for picker selection + reorder persistence (demo backend); manual check.
 
-## 6. Deploy + setup guide — Light — deps: 1 — [ ]
+## 6. Deploy + setup guide — Light — deps: 1 — [x]
 `.github/workflows/deploy.yml` (Pages, Node LTS, env from repo variables), `keepalive.yml`, `docs/SETUP.md` in Hungarian, short `README.md`.
 **Verify**: workflow YAML valid (actionlint if available), build with env vars set succeeds.
 
