@@ -5,6 +5,8 @@ Web app for a worship team (guitarist + singers) to store worship songs (PDFs an
 ## Goals (MVP)
 1. Song library: list grouped by tempo (**Gyors** / **Lassú**), filter by tags (seasonal etc.), accent-insensitive search over title + lyrics.
 2. Each song can have: a lyrics PDF (singers), a chords PDF (guitarist), and/or a ChordPro chord sheet typed in the app (show/hide chords, transpose).
+2b. **Key change (transpose)**: on a song with a ChordPro sheet, −/+ buttons shift the key by semitones; all chords and the displayed key update ("C → D", "+2"). Setlist items store their own semitone offset, so a song can be set to a different key for a given service and play-through shows it in that key. Editors can also "Alap hangnem mentése" to make the shifted key the song's stored key (rewrites the ChordPro chords). PDFs cannot be transposed — they are images of text; for that the song needs a ChordPro sheet.
+2c. **PDF → chords import**: when a chords PDF (chords printed above lyric lines) is uploaded, the form offers "Akkordok átvétele a PDF-ből": text is extracted with x-positions and converted to ChordPro (best effort, editable in the textarea before saving). This avoids retyping every song by hand.
 3. View mode per device: **Énekes** (singer) / **Gitáros** (guitarist). Stored in localStorage. Decides which PDF is primary and whether chords show by default.
 4. Named setlists ("Vasárnap 11.16.", "Karácsonyi est"): pick songs (multi-select), reorder, remove, step through in order.
 5. Viewing is open to everyone with the link; adding/editing/deleting requires the shared team password.
@@ -61,7 +63,8 @@ interface Song {
   createdAt: string; updatedAt: string;
 }
 interface Tag { id: string; name: string }
-interface Setlist { id: string; name: string; date: string | null; createdAt: string; songIds: string[] } // ordered
+interface SetlistItem { songId: string; transpose: number }   // semitones, -11..11
+interface Setlist { id: string; name: string; date: string | null; createdAt: string; items: SetlistItem[] } // ordered
 interface Backend {
   listSongs(): Promise<Song[]>; getSong(id): Promise<Song | null>;
   saveSong(input: SongInput, files: { lyricsPdf?: File | null; chordsPdf?: File | null }): Promise<Song>; // null = remove file
@@ -69,13 +72,13 @@ interface Backend {
   listTags(): Promise<Tag[]>; createTag(name): Promise<Tag>; deleteTag(id): Promise<void>;
   listSetlists(): Promise<Setlist[]>; getSetlist(id): Promise<Setlist | null>;
   saveSetlist(input: { id?: string; name: string; date: string | null }): Promise<Setlist>;
-  setSetlistSongs(id: string, songIds: string[]): Promise<void>; deleteSetlist(id): Promise<void>;
+  setSetlistItems(id: string, items: SetlistItem[]): Promise<void>; deleteSetlist(id): Promise<void>;
   fileUrl(path: string): string;   // public URL
   signIn(password: string): Promise<void>; signOut(): Promise<void>; isEditor(): Promise<boolean>;
   onAuthChange(cb: (isEditor: boolean) => void): () => void;
 }
 ```
-SQL (Postgres): `songs`, `tags` (name unique, case-insensitive), `song_tags(song_id, tag_id)`, `setlists`, `setlist_items(setlist_id, song_id, position)` with cascade deletes. Storage bucket `pdfs` (public read). RLS: `select` for `anon` + `authenticated`; insert/update/delete only `authenticated`.
+SQL (Postgres): `songs`, `tags` (name unique, case-insensitive), `song_tags(song_id, tag_id)`, `setlists`, `setlist_items(setlist_id, song_id, position, transpose smallint default 0)` with cascade deletes. Storage bucket `pdfs` (public read). RLS: `select` for `anon` + `authenticated`; insert/update/delete only `authenticated`.
 
 ## Auth (shared password)
 One Supabase Auth user (email in `VITE_EDITOR_EMAIL`, e.g. `csapat@enektar.app`, email confirmation off). Login dialog asks only for the password and calls `signInWithPassword({ email: VITE_EDITOR_EMAIL, password })`. Session persists in the browser. Demo mode password: `demo`.
@@ -87,7 +90,7 @@ Client-side: load all songs once (expected < 1000), filter by `normalize(query)`
 1. **Browse**: Énekek tab → search box + filter chips (Mind · Gyors · Lassú · tags) → sections "Gyors (n)" / "Lassú (n)", alphabetical (Hungarian collation, `localeCompare('hu')`).
 2. **Open song**: detail shows title, tempo, key, tags, notes, link; buttons "Szöveg (PDF)" and "Akkordok (PDF)" — the one matching the view mode is primary. ChordPro sheet rendered inline: Gitáros → chords on, transpose −/+ visible; Énekes → chords off (toggle available).
 3. **Add to setlist**: header holds the *active setlist* selector. Each song row has a "+" button that adds to the active setlist (toggles to a check when already in it). Setlist detail also has "Énekek hozzáadása" → picker sheet with search + checkboxes, "Hozzáadás (n)".
-4. **Setlist**: name, date, numbered songs with key + tempo, drag handle reorder, remove; "Végigjátszás" opens songs in order with Előző / Következő.
+4. **Setlist**: name, date, numbered songs with key (the shifted key if the item has an offset, e.g. "D (C+2)") + tempo, per-item −/+ key control, drag handle reorder, remove; "Végigjátszás" opens songs in order with Előző / Következő.
 5. **Edit** (editor only): "Új ének" form: title*, tempo* (segmented), key, tags (chips + create new), lyrics PDF, chords PDF, ChordPro textarea with live preview, notes, link. On save, PDFs' text is extracted (pdfjs) and merged into `searchText`.
 6. **Login**: "Szerkesztés" button in header → password dialog. Logged-in state shows "Kilépés".
 
