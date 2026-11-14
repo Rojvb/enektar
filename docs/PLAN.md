@@ -10,7 +10,7 @@ Vite + React 19 + TS strict project in repo root. Install: react-router, @supaba
 `src/lib/backend/types.ts` exactly as SPEC data model; `demo.ts` (localStorage for records, IndexedDB for PDF blobs, `fileUrl` via object URLs cached in memory, seeded with ~8 sample Hungarian-titled songs incl. ChordPro, tags "Karácsony", "Húsvét", "Úrvacsora", one setlist; password `demo`); `supabase.ts` implementing the same interface; `index.ts` selector. `src/auth/AuthProvider` + `useAuth()`. `supabase/migrations/001_init.sql` (tables, indexes, RLS, storage bucket `pdfs` + policies). `src/lib/search.ts` with tests.
 **Verify**: unit tests for demo backend CRUD + setlist ordering + search normalize (á→a, ő→o, ű→u…); tsc clean.
 
-## 3. ChordPro + PDF text — Careful — deps: 1 — [ ]
+## 3. ChordPro + transpose — Careful — deps: 1 — [x]
 `src/lib/chordpro/`: parse ChordPro (`[Chord]` inline, `{title:}`, `{comment:}`/`{c:}`, `{soc}/{eoc}` chorus, blank-line stanzas) into a line/segment model; `transpose(chord, semitones, preferFlats)` handling sharps/flats, minor/7/sus/add, slash chords, Hungarian `H`/`B` NOT used (use international B/Bb); `toPlainText()`. `transposeKey(key, n)` for the displayed key (accepts Hungarian spellings Esz/Asz/Cisz… and international), `transposeSource(chordpro, n)` to rewrite a sheet. React component `ChordSheet` (props: source, showChords, transpose) rendering chord above lyric segment, and `KeyControl` (−/+ with "C → D (+2)" label, reset).
 **Verify**: thorough unit tests for parser and transpose (incl. wrap-around, flats vs sharps by target key, slash chords).
 

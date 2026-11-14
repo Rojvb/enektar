@@ -1,0 +1,71 @@
+.chord-sheet {
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.cs-section {
+  margin: 0 0 var(--s4);
+}
+.cs-section:last-child {
+  margin-bottom: 0;
+}
+
+.cs-section--chorus {
+  padding-left: var(--s3);
+  border-left: 2px solid var(--border-strong);
+  border-radius: 0;
+}
+
+.cs-label {
+  margin: 0 0 var(--s1);
+  font-size: 0.8rem;
+  color: var(--text-3);
+}
+
+.cs-comment {
+  margin: 0;
+  font-style: italic;
+  color: var(--text-2);
+}
+
+.cs-line {
+  margin: 0;
+}
+
+/* Lines with chords: words wrap as units, never inside a word. */
+.cs-line--chords {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.cs-word {
+  display: inline-flex;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.cs-seg {
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.cs-chord {
+  min-height: 1.25em;
+  font-size: 0.9em;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--accent);
+}
+/* Gap after a chord so neighbouring chords never touch, even over short syllables. */
+.cs-chord:not(:empty) {
+  padding-right: 0.4em;
+}
+
+.cs-text {
+  white-space: pre;
+  min-height: 1.45em;
+}

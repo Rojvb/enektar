@@ -30,3 +30,6 @@
 - `src/lib/backend/demoSeed.ts` — demo seed data (songs, tags, setlist)
 - `src/auth/authContext.ts`, `src/auth/useAuth.ts` — auth context and `useAuth()` hook
 - `supabase/migrations/001_init.sql` — schema, RLS, storage bucket and policies (run in Supabase SQL Editor)
+- `src/lib/chordpro/` — `parse.ts` parser, `chord.ts` chords/isChordToken/transposeChord, `key.ts` normalizeKey/transposeKey/keyPrefersFlats, `source.ts` transposeSource/toPlainText/sheetKeyGuess, `index.ts` exports
+- `src/components/ChordSheet.tsx` (+ .css) — renders ChordPro (chords on/off, transpose)
+- `src/components/KeyControl.tsx` (+ .css) — −/+ key control with "C → D (+2)" label and "Eredeti" reset
