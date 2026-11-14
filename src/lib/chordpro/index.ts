@@ -11,3 +11,4 @@ export {
 } from './chord';
 export { normalizeKey, transposeKey, keyPrefersFlats } from './key';
 export { transposeSource, toPlainText, sheetKeyGuess, preferFlatsFor } from './source';
+export { chordsOverLyricsFromLines, chordsOverLyricsFromText } from './fromChordsOverLyrics';

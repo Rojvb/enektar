@@ -33,3 +33,5 @@
 - `src/lib/chordpro/` — `parse.ts` parser, `chord.ts` chords/isChordToken/transposeChord, `key.ts` normalizeKey/transposeKey/keyPrefersFlats, `source.ts` transposeSource/toPlainText/sheetKeyGuess, `index.ts` exports
 - `src/components/ChordSheet.tsx` (+ .css) — renders ChordPro (chords on/off, transpose)
 - `src/components/KeyControl.tsx` (+ .css) — −/+ key control with "C → D (+2)" label and "Eredeti" reset
+- `src/lib/pdfText.ts` — pdfjs text extraction (lazy chunk, Vite worker URL), line grouping, chord import
+- `src/lib/chordpro/fromChordsOverLyrics.ts` — chords-over-lyrics (PDF lines or monospace text) → ChordPro
