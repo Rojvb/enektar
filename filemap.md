@@ -4,3 +4,21 @@
 - `docs/SPEC.md` — product spec, data model, flows, design
 - `docs/PLAN.md` — task list and status
 - `filemap.md` — this index
+- `package.json`, `vite.config.ts` (base './', vitest jsdom), `tsconfig*.json`, `eslint.config.js` — tooling / touch when adding deps or config
+- `index.html` — HTML entry (lang hu, title, theme-color)
+- `.env.example` — env vars; empty `VITE_SUPABASE_URL` → demo mode
+- `src/main.tsx` — React entry, imports global styles
+- `src/App.tsx` — providers + HashRouter routes / touch when adding a page
+- `src/vite-env.d.ts` — env var typings
+- `src/styles/tokens.css` — design tokens (colors light+dark, spacing, radius) / only place for raw colors
+- `src/styles/global.css` — resets, container, app shell layout
+- `src/components/` — shared UI; `AppShell.tsx` = header + nav (bottom tabs <768px, top nav ≥768px)
+- `src/lib/backend/` — `types.ts` Backend interface, `supabase.ts`, `demo.ts`, `index.ts` picks one
+- `src/lib/search.ts` — normalize(), matchSong()
+- `src/lib/chordpro/` — ChordPro parse/render/transpose
+- `src/lib/pdfText.ts` — PDF text extraction
+- `src/lib/viewMode.ts` — useViewMode() ('enekes'|'gitaros', localStorage 'enektar.viewMode')
+- `src/auth/AuthProvider.tsx` — editor auth context
+- `src/features/songs/` — song list/detail/form pages
+- `src/features/setlists/` — setlists, setlist detail, play-through pages
+- `src/test/setup.ts` — vitest setup (jest-dom); `src/App.test.tsx` smoke test
