@@ -64,8 +64,15 @@ a { color: var(--accent); }
 }
 .app-title {
   margin: 0;
-  font-size: 1.25rem;
+  min-width: 0;
+  font-size: 1.05rem;
   font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (min-width: 400px) {
+  .app-title { font-size: 1.25rem; }
 }
 .app-header__right { display: flex; align-items: center; gap: var(--s2); }
 

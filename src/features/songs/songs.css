@@ -1,0 +1,334 @@
+/* Songs pages: list, detail (SongView), form. Colors only via tokens. */
+
+.page-status {
+  margin: var(--s5) 0;
+  color: var(--text-2);
+  text-align: center;
+}
+
+.page-title {
+  margin: var(--s2) 0 var(--s4);
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--text-2);
+  text-decoration: none;
+  font-weight: 600;
+}
+.back-link:hover { color: var(--accent); }
+
+/* List ------------------------------------------------------------------- */
+.list-toolbar {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s3);
+  margin-bottom: var(--s3);
+}
+.list-toolbar__setlist {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.list-toolbar__setlist label {
+  font-size: 0.85rem;
+  color: var(--text-2);
+  margin-bottom: var(--s1);
+}
+.list-toolbar__setlist select {
+  width: 100%;
+  min-width: 0;
+}
+
+.search {
+  position: relative;
+  margin-bottom: var(--s2);
+}
+.search__input {
+  width: 100%;
+  padding-right: var(--tap);
+}
+.search__input::-webkit-search-cancel-button { display: none; }
+.search__clear {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--tap);
+  height: 100%;
+  padding: 0;
+  color: var(--text-2);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.filter-chips {
+  display: flex;
+  gap: var(--s2);
+  overflow-x: auto;
+  margin: 0 -16px var(--s2);
+  padding: 0 16px;
+  scrollbar-width: none;
+}
+.filter-chips::-webkit-scrollbar { display: none; }
+
+.song-section {
+  margin-top: var(--s4);
+}
+.song-section__title {
+  margin: 0;
+  padding-bottom: var(--s2);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--border);
+}
+
+.song-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.song-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  border-bottom: 1px solid var(--border);
+}
+.song-row__link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 56px;
+  padding: var(--s2) 0;
+  color: var(--text);
+  text-decoration: none;
+}
+.song-row__link:hover .song-row__title { color: var(--accent); }
+.song-row__title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.song-row__meta {
+  font-size: 0.875rem;
+  color: var(--text-2);
+}
+.song-row__snippet {
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--text-3);
+  overflow-wrap: anywhere;
+}
+
+.setlist-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.setlist-toggle--in {
+  border-color: var(--success);
+  background: var(--success-bg);
+  color: var(--success);
+}
+.setlist-toggle:disabled { opacity: 0.6; }
+
+/* Song view -------------------------------------------------------------- */
+.song-view__title {
+  margin: var(--s1) 0 var(--s2);
+  font-size: 1.6rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.song-view__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+}
+.song-view__key {
+  color: var(--text-2);
+  font-size: 0.95rem;
+}
+.song-view__extra {
+  margin-top: var(--s3);
+}
+.song-view__pdfs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s4);
+}
+.song-view__sheet {
+  margin-top: var(--s4);
+}
+.song-view__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s4);
+  margin-bottom: var(--s3);
+  padding-bottom: var(--s2);
+  border-bottom: 1px solid var(--border);
+}
+.song-view__hint {
+  margin: var(--s4) 0 0;
+  color: var(--text-3);
+  font-size: 0.95rem;
+}
+.song-view__notes {
+  margin-top: var(--s5);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.song-view__notes-title {
+  margin: 0 0 var(--s1);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-2);
+}
+.song-view__notes-text {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.song-view__link {
+  margin: var(--s4) 0 0;
+}
+.song-view__link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 600;
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.detail-actions .form-error { flex-basis: 100%; margin: 0; }
+.btn.btn--in-list {
+  border-color: var(--success);
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+/* Form ------------------------------------------------------------------- */
+.song-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+.field__label {
+  display: block;
+  margin-bottom: var(--s1);
+  padding: 0;
+  font-weight: 600;
+}
+.field__help {
+  margin: 0 0 var(--s2);
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+.field input[type='text'],
+.field input[type='url'],
+.field textarea {
+  width: 100%;
+}
+.field .field__input--short {
+  width: 8em;
+}
+.field .segmented {
+  align-self: flex-start;
+}
+.tag-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s2);
+  margin-bottom: var(--s2);
+}
+.inline-add {
+  display: flex;
+  gap: var(--s2);
+}
+.inline-add input {
+  flex: 1;
+  min-width: 0;
+}
+.file-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+}
+.file-state + .file-state,
+.file-state + .file-input {
+  margin-top: var(--s2);
+}
+.file-state__name {
+  flex: 1 1 10em;
+  min-width: 0;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.file-input {
+  max-width: 100%;
+  padding: var(--s2);
+}
+.file-extra {
+  margin-top: var(--s2);
+}
+.chordpro-input {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+.chordpro-preview {
+  margin-top: var(--s2);
+}
+.chordpro-preview__sheet {
+  margin-top: var(--s2);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.danger-zone {
+  margin-top: var(--s6);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--border);
+}

@@ -1,0 +1,312 @@
+/* Shared UI components. Colors only via tokens (light + dark). */
+
+/* Buttons ---------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-height: var(--tap);
+  padding: 0 var(--s4);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.btn--secondary {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.btn--danger {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--danger);
+}
+
+/* Chips ------------------------------------------------------------------ */
+/* Static chip (tag label). */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 28px;
+  padding: 0 var(--s2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+/* Toggle chip: 36px pill drawn inside a 44px tap area. */
+button.chip {
+  position: relative;
+  z-index: 0;
+  min-height: var(--tap);
+  padding: 0 var(--s3);
+  border: none;
+  border-radius: 999px;
+  background: none;
+  font-size: 0.9rem;
+}
+button.chip::before {
+  content: '';
+  position: absolute;
+  inset: 4px 0;
+  z-index: -1;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+}
+button.chip.chip--selected {
+  color: var(--accent);
+}
+button.chip.chip--selected::before {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+}
+
+/* Tempo badge ------------------------------------------------------------ */
+.tempo-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 var(--s2);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.tempo-badge--gyors {
+  color: var(--fast);
+  background: var(--fast-bg);
+}
+.tempo-badge--lassu {
+  color: var(--slow);
+  background: var(--slow-bg);
+}
+
+/* Empty state ------------------------------------------------------------ */
+.empty-state {
+  padding: var(--s6) var(--s4);
+  text-align: center;
+}
+.empty-state__title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.empty-state__text {
+  margin: var(--s2) 0 0;
+  color: var(--text-2);
+}
+.empty-state__action {
+  margin-top: var(--s4);
+  display: flex;
+  justify-content: center;
+  gap: var(--s2);
+  flex-wrap: wrap;
+}
+
+/* Modal ------------------------------------------------------------------ */
+.modal {
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+}
+.modal::backdrop {
+  background: color-mix(in srgb, var(--text) 45%, transparent);
+}
+.modal__box {
+  padding: var(--s4);
+}
+.modal__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.modal__title {
+  margin: var(--s2) 0 0;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+.modal__close {
+  flex: none;
+  min-height: var(--tap);
+  margin: 0 calc(-1 * var(--s2)) 0 0;
+  padding: 0 var(--s2);
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+.modal__body {
+  margin-top: var(--s3);
+}
+.modal__text {
+  margin: 0;
+}
+.modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s5);
+}
+
+/* Form helpers ----------------------------------------------------------- */
+.form-error {
+  margin: var(--s2) 0 0;
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+.form-info {
+  margin: var(--s2) 0 0;
+  color: var(--success);
+  font-size: 0.9rem;
+}
+
+/* Segmented control (view mode, tempo) ----------------------------------- */
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+.segmented__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  padding: 0 var(--s3);
+  border-radius: 0;
+  color: var(--text-2);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.segmented__item + .segmented__item {
+  border-left: 1px solid var(--border-strong);
+}
+.segmented__item[aria-pressed='true'],
+.segmented__item.is-checked {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+label.segmented__item {
+  cursor: pointer;
+  min-width: 88px;
+}
+label.segmented__item:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Switch ----------------------------------------------------------------- */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--tap);
+  padding: 0;
+  color: var(--text);
+  font-weight: 600;
+}
+.switch__track {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--border-strong);
+}
+.switch__track::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--surface);
+  transition: transform 0.15s ease;
+}
+.switch[aria-checked='true'] .switch__track {
+  background: var(--accent);
+}
+.switch[aria-checked='true'] .switch__track::after {
+  transform: translateX(16px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .switch__track::after { transition: none; }
+}
+
+/* Header actions + demo strip -------------------------------------------- */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.header-actions > .segmented > .segmented__item,
+.header-actions > .btn {
+  padding: 0 var(--s2);
+  font-size: 0.875rem;
+}
+@media (min-width: 400px) {
+  .header-actions > .segmented > .segmented__item,
+  .header-actions > .btn {
+    padding: 0 var(--s3);
+    font-size: 0.95rem;
+  }
+}
+
+.demo-strip {
+  margin: 0;
+  padding: var(--s1) 16px;
+  background: var(--accent-bg);
+  color: var(--text-2);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.login-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--s1);
+}
+.login-form input {
+  width: 100%;
+}
+.login-hint {
+  margin: var(--s2) 0 0;
+  color: var(--text-3);
+  font-size: 0.9rem;
+}

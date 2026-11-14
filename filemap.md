@@ -35,3 +35,9 @@
 - `src/components/KeyControl.tsx` (+ .css) — −/+ key control with "C → D (+2)" label and "Eredeti" reset
 - `src/lib/pdfText.ts` — pdfjs text extraction (lazy chunk, Vite worker URL), line grouping, chord import
 - `src/lib/chordpro/fromChordsOverLyrics.ts` — chords-over-lyrics (PDF lines or monospace text) → ChordPro
+- `src/data/` — `DataProvider.tsx` (songs/tags/setlists + write wrappers), `dataContext.ts`, `useData.ts`
+- `src/features/setlists/activeSetlist.ts` — useActiveSetlist() (localStorage 'enektar.activeSetlist'), toggleSongInSetlist()
+- `src/components/` (more) — `Modal.tsx` (Modal, ConfirmModal), `Button.tsx`, `Chip.tsx`, `TempoBadge.tsx`, `EmptyState.tsx`, `HeaderActions.tsx` (view-mode toggle + login/logout), `components.css`
+- `src/auth/LoginDialog.tsx` — shared-password dialog
+- `src/features/songs/SongView.tsx` — song content shared by detail and play-through; `songKey.ts` key helpers; `songs.css`; `songs.test.tsx`
+- `.claude/launch.json` — dev server config for the preview pane

@@ -18,7 +18,7 @@ Vite + React 19 + TS strict project in repo root. Install: react-router, @supaba
 `src/lib/pdfText.ts`: pdfjs worker configured for Vite; `extractPdfText(file)` (plain text for search) and `extractPdfLines(file)` (lines with items and x-positions, grouped by y). `src/lib/chordpro/fromChordsOverLyrics.ts`: detect chord-only lines (all tokens look like chords), merge each with the following lyric line by x-position into ChordPro `[X]` inline chords; keep section headers (Vers, Refrén, Bridge, 1., R:) as `{comment:}`; unmatched lines pass through. Also accept plain-text chords-over-lyrics (monospace columns) for pasted text.
 **Verify**: unit tests with synthetic line/position fixtures and a plain-text sample; a real generated PDF fixture if feasible.
 
-## 4. Songs UI — Medium — deps: 2, 3, 3b — [ ]
+## 4. Songs UI — Medium — deps: 2, 3, 3b — [x]
 SongListPage (search, filter chips, tempo sections, row with key/tags, "+" to active setlist), SongDetailPage (per SPEC flow 2, view-mode aware), SongFormPage (flow 5, uploads, tag create, ChordPro live preview, extract PDF text into searchText), view-mode toggle + active-setlist selector + login dialog in header. Follow the approved mockup.
 **Verify**: component tests for list filtering/grouping; manual check in demo mode at 375px and desktop.
 
