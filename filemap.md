@@ -14,7 +14,7 @@
 - `src/styles/global.css` — resets, container, app shell layout
 - `src/components/` — shared UI; `AppShell.tsx` = header + nav (bottom tabs <768px, top nav ≥768px)
 - `src/lib/backend/` — `types.ts` Backend interface, `supabase.ts`, `demo.ts`, `index.ts` picks one
-- `src/lib/search.ts` — normalize(), matchSong()
+- `src/lib/search.ts` — normalize(), matchSong(), filterSongs()
 - `src/lib/chordpro/` — ChordPro parse/render/transpose
 - `src/lib/pdfText.ts` — PDF text extraction
 - `src/lib/viewMode.ts` — useViewMode() ('enekes'|'gitaros', localStorage 'enektar.viewMode')
@@ -27,3 +27,6 @@
 - `.github/keepalive-stamp` — auto-written by keepalive (do not edit)
 - `docs/SETUP.md` — Hungarian deployment guide for the team
 - `README.md` — project overview
+- `src/lib/backend/demoSeed.ts` — demo seed data (songs, tags, setlist)
+- `src/auth/authContext.ts`, `src/auth/useAuth.ts` — auth context and `useAuth()` hook
+- `supabase/migrations/001_init.sql` — schema, RLS, storage bucket and policies (run in Supabase SQL Editor)
